@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Clark Bernardino - Contact Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            background: white;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #c471ed 0%,  #667eea 100%);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .profile-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin: 0 auto 20px;
+            background-image: url('/images/clark.png');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .profile-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(196, 113, 237, 0.1), rgba(102, 126, 234, 0.1));
+            border-radius: 50%;
+        }
+
+        .name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            font-size: 16px;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .quick-actions {
+            display: flex;
+            background: white;
+            padding: 0;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 20px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            background: #f8f9ff;
+        }
+
+        .action-btn:not(:last-child) {
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .action-icon {
+            width: 24px;
+            height: 24px;
+            color: #6b7280;
+        }
+
+        .add-contact-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 16px;
+            margin: 20px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            
+        }
+
+        .add-contact-btn:hover {
+            background: #5a67d8;
+        }
+
+        .contact-details {
+            padding: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-size: 16px;
+            color: #111827;
+            font-weight: 500;
+        }
+
+        .contact-value.small {
+            font-size: 14px;
+        }
+
+        .show-map {
+            color: #667eea;
+            font-size: 14px;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        .social-section {
+            padding: 20px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .social-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 0;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            border-radius: 8px;
+            padding: 12px 8px;
+        }
+
+        .social-item:hover {
+            background: #f8f9ff;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .social-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .facebook { background: #1877f2; }
+        .instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .linkedin { background: #0077b5; }
+        .whatsapp { background: #25d366; }
+
+        .social-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: #111827;
+            flex: 1;
+        }
+
+        .arrow {
+            color: #9ca3af;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="contact-card">
+        <div class="header-section">
+            <div class="profile-image"></div>
+            <div class="name">John Clark Bernardino</div>
+            <div class="title">Software Engineer</div>
+        </div>
+
+        <div class="quick-actions">
+            <button class="action-btn" onclick="makeCall()">
+                <i data-lucide="phone" class="action-icon"></i>
+            </button>
+            <button class="action-btn" onclick="sendEmail()">
+                <i data-lucide="mail" class="action-icon"></i>
+            </button>
+            <button class="action-btn" onclick="showLocation()">
+                <i data-lucide="map-pin" class="action-icon"></i>
+            </button>
+        </div>
+
+        <button class="add-contact-btn" onclick="addContact()">
+            <i data-lucide="user-plus" style="width: 20px; height: 20px;"></i>
+            Add Contact
+        </button>
+
+        <div class="contact-details">
+            <div class="contact-item">
+                <i data-lucide="phone" class="contact-icon"></i>
+                <div class="contact-info">
+                    <div class="contact-label">DPCBITS Tel. No.</div>
+                    <div class="contact-value">+63 28801 4252</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i data-lucide="smartphone" class="contact-icon"></i>
+                <div class="contact-info">
+                    <div class="contact-label">Mobile</div>
+                    <div class="contact-value">+63 948 224 9352</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i data-lucide="mail" class="contact-icon"></i>
+                <div class="contact-info">
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value small">clarkbernandino@dreampcbuild.com</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i data-lucide="globe" class="contact-icon"></i>
+                <div class="contact-info">
+                    <div class="contact-label">Website</div>
+                    <div class="contact-value small">aux-clark-portfolio.vercel.app</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i data-lucide="map-pin" class="contact-icon"></i>
+                <div class="contact-info">
+                    <div class="contact-label">Location</div>
+                    <div class="contact-value">L. Sumulong Memorial Circle, Antipolo City, Calabarzon, 1870, Philippines</div>
+                    <div class="show-map">Show on Map</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i data-lucide="building" class="contact-icon"></i>
+                <div class="contact-info">
+                    <div class="contact-label">Dream PC Build and IT Solutions Inc.</div>
+                    <div class="contact-value">Software Engineer</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="social-section">
+            <div class="social-title">Find me on</div>
+            
+            <div class="social-item" onclick="openSocial('facebook')">
+                <div class="social-icon facebook">
+                    <i data-lucide="facebook"></i>
+                </div>
+                <div class="social-name">Facebook</div>
+                <div class="arrow">→</div>
+            </div>
+
+            <div class="social-item" onclick="openSocial('instagram')">
+                <div class="social-icon instagram">
+                    <i data-lucide="instagram"></i>
+                </div>
+                <div class="social-name">Instagram</div>
+                <div class="arrow">→</div>
+            </div>
+
+            <div class="social-item" onclick="openSocial('linkedin')">
+                <div class="social-icon linkedin">
+                    <i data-lucide="linkedin"></i>
+                </div>
+                <div class="social-name">LinkedIn</div>
+                <div class="arrow">→</div>
+            </div>
+
+            <div class="social-item" onclick="openSocial('whatsapp')">
+                <div class="social-icon whatsapp">
+                    <i data-lucide="message-circle"></i>
+                </div>
+                <div class="social-name">WhatsApp</div>
+                <div class="arrow">→</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        function makeCall() {
+            window.location.href = 'tel:+639482249352';
+        }
+
+        function sendEmail() {
+            window.location.href = 'mailto:clarkbernandino@dream.com';
+        }
+
+        function showLocation() {
+            window.open('https://maps.google.com/?q=L. Sumulong Memorial Circle, Antipolo City', '_blank');
+        }
+
+        function addContact() {
+            alert('Add to contacts functionality would be implemented here');
+        }
+
+        function openSocial(platform) {
+            const urls = {
+                facebook: 'https://facebook.com',
+                instagram: 'https://instagram.com',
+                linkedin: 'https://linkedin.com',
+                whatsapp: 'https://wa.me/639482249352'
+            };
+            window.open(urls[platform], '_blank');
+        }
+    </script>
+</body>
+</html>
